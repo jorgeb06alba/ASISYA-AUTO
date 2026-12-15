@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asisya - Solicitud de asistencia</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f9;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    .contenedor {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000015;
+    }
+
+    h1 {
+      color: #174b78;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 7px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 13px;
+      background: #1769aa;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #resultado {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #e5f5e9;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contenedor">
+    <h1>Asisya</h1>
+    <h2>Solicitar asistencia</h2>
+
+    <form id="formAsistencia">
+
+      <label for="tipo">Tipo de asistencia</label>
+      <select id="tipo" required>
+        <option value="">Seleccione una opción</option>
+        <option value="grua">Grúa</option>
+        <option value="medica">Asistencia médica</option>
+      </select>
+
+      <label for="placa">Placa del vehículo</label>
+      <input
+        type="text"
+        id="placa"
+        placeholder="Ejemplo: ABC123"
+        required
+      >
+
+      <label for="ubicacion">Ubicación</label>
+      <input
+        type="text"
+        id="ubicacion"
+        placeholder="Ingrese su ubicación"
+        required
+      >
+
+      <button type="submit">Solicitar asistencia</button>
+    </form>
+
+
+<div id="resultado" role="status" style="display:none">
+  <h3>¡Solicitud registrada!</h3>
+  <p>Número de solicitud: <strong id="idSolicitud"></strong></p>
+</div>
+
+<section id="miAsistencia" style="display:none">
+  <h2>Mi Asistencia</h2>
+
+  <h3>Seguimiento del servicio</h3>
+  <p>Estado actual: <strong id="estado">Pendiente</strong></p>
+
+  <button type="button" id="actualizarEstado">
+    Actualizar estado
+  </button>
+
+  <h3>Profesional asignado</h3>
+  <p>Nombre: <strong id="profesional">Carlos Ramírez</strong></p>
+  <p>Identificación: <strong id="identificacion">123456789</strong></p>
+  <p>Vehículo: <strong id="vehiculo">Grúa - ABC123</strong></p>
+  <p>Calificación: <strong id="calificacion">4.8</strong></p>
+</section>
+
+
+  <script>
+    document.getElementById("formAsistencia")
+      .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const tipo = document.getElementById("tipo").value;
+        const placa = document.getElementById("placa").value.trim();
+        const ubicacion = document.getElementById("ubicacion").value.trim();
+
+        if (!tipo || !placa || !ubicacion) {
+          alert("Por favor complete todos los campos.");
+          return;
+        }
+
+        document.getElementById("idSolicitud").textContent =
+          "ASISYA-" + Date.now();
+
+        document.getElementById("resultado").style.display = "block";
+        document.getElementById("miAsistencia").style.display = "block";
+      });
+
+      document.getElementById("actualizarEstado")
+  .addEventListener("click", function() {
+    document.getElementById("estado").textContent = "En camino";
+  });
+  </script>
+</body>
+</html>

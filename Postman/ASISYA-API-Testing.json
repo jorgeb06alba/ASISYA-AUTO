@@ -1,0 +1,187 @@
+{
+  "info": {
+    "_postman_id": "d95a878d-bde4-4bf0-8bbf-ee424f707168",
+    "name": "ASISYA - API Testing",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60258237",
+    "_collection_link": "https://go.postman.co/collection/60258237-d95a878d-bde4-4bf0-8bbf-ee424f707168?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API-001 - Crear solicitud de asistencia",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"CP-API-001 - Status code es 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"La respuesta es JSON\", function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test(\"La solicitud fue recibida correctamente\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.success).to.eql(true);",
+              "    pm.expect(response.mensaje).to.eql(\"Solicitud de asistencia recibida correctamente\");",
+              "});",
+              "",
+              "pm.test(\"La respuesta contiene un ID de solicitud\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.solicitudId).to.not.be.empty;",
+              "});",
+              "",
+              "pm.test(\"El estado inicial es Pendiente\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.estado).to.eql(\"Pendiente\");",
+              "",
+              "",
+              "    ",
+              "});",
+              "",
+              "pm.test(\"Tiempo de respuesta menor a 2 segundos\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "description": "Formato del cuerpo"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "description": "Formato esperado de respuesta"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"usuarioId\": \"USR999\",\r\n  \"tipoAsistencia\": \"medico_domicilio\",\r\n  \"direccion\": \"Cra 12 #34-56\",\r\n  \"fecha\": \"2025-08-02\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://5a8e652c-9cfd-486b-82d3-a24ad32492a4.mock.pstmn.io/api/asisya/solicitud-asistencia",
+          "protocol": "https",
+          "host": [
+            "5a8e652c-9cfd-486b-82d3-a24ad32492a4",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "asisya",
+            "solicitud-asistencia"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Solicitud creada correctamente",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"usuarioId\": \"USR999\",\r\n  \"tipoAsistencia\": \"medico_domicilio\",\r\n  \"direccion\": \"Cra 12 #34-56\",\r\n  \"fecha\": \"2025-08-02\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://5a8e652c-9cfd-486b-82d3-a24ad32492a4.mock.pstmn.io/api/asisya/solicitud-asistencia",
+              "protocol": "https",
+              "host": [
+                "5a8e652c-9cfd-486b-82d3-a24ad32492a4",
+                "mock",
+                "pstmn",
+                "io"
+              ],
+              "path": [
+                "api",
+                "asisya",
+                "solicitud-asistencia"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n  \"success\": true,\r\n  \"mensaje\": \"Solicitud de asistencia recibida correctamente\",\r\n  \"solicitudId\": \"ASI-1001\",\r\n  \"estado\": \"Pendiente\",\r\n  \"usuarioId\": \"USR999\",\r\n  \"tipoAsistencia\": \"medico_domicilio\",\r\n  \"direccion\": \"Cra 12 #34-56\",\r\n  \"fecha\": \"2025-08-02\"\r\n}"
+        }
+      ]
+    },
+    {
+      "name": "API-002 - Seguimiento de asistencia",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://5a8e652c-9cfd-486b-82d3-a24ad32492a4.mock.pstmn.io/api/asisya/seguimiento",
+          "protocol": "https",
+          "host": [
+            "5a8e652c-9cfd-486b-82d3-a24ad32492a4",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "asisya",
+            "seguimiento"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Seguimiento de asistencia - 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://5a8e652c-9cfd-486b-82d3-a24ad32492a4.mock.pstmn.io/api/asisya/seguimiento",
+              "protocol": "https",
+              "host": [
+                "5a8e652c-9cfd-486b-82d3-a24ad32492a4",
+                "mock",
+                "pstmn",
+                "io"
+              ],
+              "path": [
+                "api",
+                "asisya",
+                "seguimiento"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": null,
+          "cookie": [],
+          "body": "{\r\n    \"success\": true,\r\n    \"solicitudId\": \"ASI-1001\",\r\n    \"estado\": \"En camino\",\r\n    \"profesional\": \"Carlos Ramirez\",\r\n    \"vehiculo\": \"Grúa ABC123\",\r\n    \"mensaje\": \"La asistencia se encuentra en camino\"\r\n}"
+        }
+      ]
+    }
+  ]
+}

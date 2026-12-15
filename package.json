@@ -1,0 +1,12 @@
+{
+  "name": "asisya-auto",
+  "version": "1.0.0",
+  "description": "Proyecto de pruebas QA automatizadas para entorno simulado de Asisya",
+  "scripts": {
+    "start": "http-server frontend -p 5500"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "http-server": "^14.1.1"
+  }
+}
